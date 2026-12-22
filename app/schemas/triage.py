@@ -21,6 +21,10 @@ class TriageReport(BaseModel):
     recommended_action: str = Field(
         description="Safe, read-only diagnostic step or remediation action."
     )
+    citations: list[str] = Field(
+        default_factory=list,
+        description="Runbook filenames (e.g., nvme_degraded.md) used to ground this report.",
+    )
     confidence: float = Field(
         description="Confidence score between 0.0 and 1.0."
     )
